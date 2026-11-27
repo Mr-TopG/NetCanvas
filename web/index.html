@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetCanvas</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="canvas.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="favicon.svg" alt="" width="20" height="20"><input id="topoName" class="topo-name" spellcheck="false" aria-label="Network name"></div>
+  <div class="tb-group">
+    <button class="tb" data-act="new" title="New topology">New</button>
+    <button class="tb" data-act="import" title="Import a topology (.json)">Import</button>
+    <button class="tb" data-act="export" title="Export topology as JSON">Export</button>
+    <button class="tb" data-act="export-svg" title="Export the drawing as an SVG image">SVG</button>
+  </div>
+  <div class="tb-group">
+    <button class="tb icon" data-act="undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="tb icon" data-act="redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+  </div>
+  <div class="tb-group seg" role="radiogroup" aria-label="Tool">
+    <button class="tb tool" data-tool="select" title="Select / move (V)">Select</button>
+    <button class="tb tool" data-tool="connect" title="Draw cables between devices (C)">Connect</button>
+    <button class="tb tool" data-tool="zone" title="Draw a zone / area (Z)">Zone</button>
+  </div>
+  <div class="tb-group">
+    <button class="tb icon" data-act="zoom-out" title="Zoom out">−</button>
+    <button class="tb zoom" data-act="zoom-reset" id="zoomLabel" title="Reset zoom">100%</button>
+    <button class="tb icon" data-act="zoom-in" title="Zoom in">+</button>
+    <button class="tb" data-act="fit" title="Fit to screen (F)">Fit</button>
+  </div>
+  <div class="spacer"></div>
+  <input id="search" class="search" type="search" placeholder="Find device or IP…" aria-label="Find device">
+  <button class="sync-pill" id="syncPill" data-act="sync-menu" title="Provision server sync"><span class="dot"></span><span class="txt">Local only</span></button>
+  <button class="tb" data-act="settings" title="Settings">Settings</button>
+</header>
+
+<main class="layout">
+  <aside class="palette" id="palette" aria-label="Device palette"></aside>
+  <section class="stage" id="stage">
+    <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+      <g id="world">
+        <g id="zonesLayer"></g>
+        <g id="linksLayer"></g>
+        <g id="devicesLayer"></g>
+        <g id="overlayLayer"></g>
+      </g>
+    </svg>
+    <div class="empty-hint" id="emptyHint">
+      <h2>Draw your network</h2>
+      <p>Drag devices from the left onto the canvas. Drag from the <b>●</b> handle on a device to another device to connect a cable and pick the physical ports.</p>
+      <p class="kbd-hints"><kbd>Drag</kbd> background to pan · <kbd>Wheel</kbd> zoom · <kbd>Shift</kbd>+drag to box-select · <kbd>Del</kbd> delete</p>
+    </div>
+  </section>
+  <aside class="inspector" id="inspector" aria-label="Inspector"></aside>
+</main>
+
+<div id="ctxMenu" class="ctx" hidden></div>
+<div id="modalRoot"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+
+<script src="catalog.js"></script>
+<script src="libraries.js"></script>
+<script src="app.js"></script>
+<script src="gear.js"></script>
+</body>
+</html>

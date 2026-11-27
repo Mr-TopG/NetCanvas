@@ -1,0 +1,62 @@
+/* Styles for the drawing itself. Also embedded in SVG exports, so keep it self-contained
+   apart from the --nc-* variables (exports get light-theme values). */
+svg {
+  --nc-label: var(--text, #1c2330);
+  --nc-sub: var(--text-2, #586274);
+  --nc-plate: var(--canvas, #fbfbfc);
+  --nc-accent: var(--accent, #1f5fd1);
+  --nc-pill: var(--panel, #ffffff);
+  --nc-pill-border: var(--border-strong, #c5cbd4);
+  --nc-copper: #7d8797;
+  --nc-fiber: #e0821f;
+  --nc-dac: #3c8f8f;
+  --nc-wireless: #7c55e6;
+  --nc-vpn: #8a93a3;
+}
+.dev { cursor: pointer; }
+.dev .plate { fill: var(--nc-plate); stroke: transparent; stroke-width: 2; }
+.dev:hover .plate { stroke: var(--nc-pill-border); }
+.dev.sel .plate { stroke: var(--nc-accent); fill: color-mix(in srgb, var(--nc-accent) 8%, var(--nc-plate)); }
+.dev.match .plate { stroke: #e0a52a; stroke-dasharray: 4 3; }
+.dev .label { font: 600 12px system-ui, sans-serif; fill: var(--nc-label); text-anchor: middle; paint-order: stroke; stroke: var(--nc-plate); stroke-width: 4px; stroke-linejoin: round; }
+.dev .sub { font: 10.5px ui-monospace, "DejaVu Sans Mono", monospace; fill: var(--nc-sub); text-anchor: middle; paint-order: stroke; stroke: var(--nc-plate); stroke-width: 4px; stroke-linejoin: round; }
+.dev .st { stroke: var(--nc-plate); stroke-width: 2.5; }
+.dev .st.up { fill: #1d9a5b; } .dev .st.down { fill: #d23b2c; }
+.dev .ros { font: 700 8px system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: .03em; }
+.dev .ros-bg { fill: #293241; }
+.dev .handle { fill: var(--nc-accent); stroke: var(--nc-plate); stroke-width: 2.5; opacity: 0; cursor: crosshair; transition: opacity .12s; }
+.dev:hover .handle, .dev.sel .handle { opacity: 1; }
+.dev .handle:hover { r: 8; }
+
+.link { cursor: pointer; }
+.link .hit { stroke: transparent; stroke-width: 14; fill: none; }
+.link .ln { fill: none; stroke: var(--nc-copper); stroke-width: 2.2; stroke-linecap: round; }
+.link.fiber .ln { stroke: var(--nc-fiber); }
+.link.dac .ln { stroke: var(--nc-dac); }
+.link.wireless .ln { stroke: var(--nc-wireless); stroke-dasharray: 7 5; }
+.link.vpn .ln { stroke: var(--nc-vpn); stroke-dasharray: 2 5; }
+.link.fast .ln { stroke-width: 3.6; }
+.link.vfast .ln { stroke-width: 5; }
+.link:hover .ln { filter: brightness(.85); }
+.link.sel .ln { stroke: var(--nc-accent); }
+.link.sel .hit { stroke: color-mix(in srgb, var(--nc-accent) 18%, transparent); }
+.link.down .ln { stroke-dasharray: 3 4; opacity: .6; }
+.wglyph circle:first-child { fill: var(--nc-plate); stroke: var(--nc-wireless); stroke-width: 1.4; }
+.wglyph path { fill: none; stroke: var(--nc-wireless); stroke-width: 1.6; stroke-linecap: round; }
+.wglyph .dot { fill: var(--nc-wireless); }
+.link.sel .wglyph circle:first-child, .link.sel .wglyph path { stroke: var(--nc-accent); }
+.link.sel .wglyph .dot { fill: var(--nc-accent); }
+.plabel rect { fill: var(--nc-pill); stroke: var(--nc-pill-border); stroke-width: 1; }
+.plabel text { font: 10px ui-monospace, "DejaVu Sans Mono", monospace; fill: var(--nc-label); text-anchor: middle; dominant-baseline: central; }
+.plabel.unset text { fill: var(--nc-sub); font-style: italic; }
+.mlabel { font: 10.5px system-ui, sans-serif; fill: var(--nc-sub); text-anchor: middle; paint-order: stroke; stroke: var(--nc-plate); stroke-width: 4px; stroke-linejoin: round; }
+
+.zone .zbody { stroke-width: 1.5; stroke-dasharray: 6 4; }
+.zone .zlabel { font: 600 12px system-ui, sans-serif; }
+.zone.sel .zbody { stroke-dasharray: none; stroke-width: 2; }
+.zone .zresize { fill: var(--nc-pill); stroke: var(--nc-accent); stroke-width: 1.5; cursor: nwse-resize; }
+.zone .zhead { fill: transparent; cursor: move; }
+
+.rubber { fill: color-mix(in srgb, var(--nc-accent) 10%, transparent); stroke: var(--nc-accent); stroke-width: 1; stroke-dasharray: 4 3; }
+.temp-link { stroke: var(--nc-accent); stroke-width: 2; stroke-dasharray: 6 4; fill: none; pointer-events: none; }
+.drop-target .plate { stroke: var(--nc-accent) !important; stroke-width: 3; }

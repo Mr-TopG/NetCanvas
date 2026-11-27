@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/
+# exported maps contain provisioning keys; provision-server tokens
+*.netcanvas.json
+admin_token
+.claude/settings.local.json
